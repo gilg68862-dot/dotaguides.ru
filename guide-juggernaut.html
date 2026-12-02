@@ -1,96 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гайд на Juggernaut — Dota Guides</title>
+<style>
+  :root{
+    --bg: #0d0d0f; --card: #1b1b20; --border: #2a2a32; 
+    --red: #8b1a1a; --red-light: #c62828; --red-glow: #e53935;
+    --text: #e8e8ec; --muted: #9a9aa5;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  body{ font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  header{ position: sticky; top: 0; z-index: 100; background: rgba(13,13,15,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .logo{ font-size: 1.4rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--text); text-decoration: none; }
+  .logo span{ color: var(--red-glow); }
+  .back-btn{ color: var(--muted); text-decoration: none; font-weight: 600; transition: color .25s; }
+  .back-btn:hover{ color: var(--red-glow); }
+  
+  .content{ max-width: 800px; margin: 40px auto; padding: 0 24px; padding-bottom: 60px; }
+  h1{ font-size: 2.5rem; margin-bottom: 10px; color: var(--red-glow); text-transform: uppercase; letter-spacing: 1px; }
+  .meta{ color: var(--muted); margin-bottom: 30px; border-bottom: 1px solid var(--border); padding-bottom: 20px; }
+  h2{ font-size: 1.5rem; margin-top: 35px; margin-bottom: 15px; border-left: 4px solid var(--red-light); padding-left: 12px; }
+  h3{ font-size: 1.2rem; margin-top: 20px; margin-bottom: 10px; color: #fff; }
+  p{ margin-bottom: 15px; color: #ccc; }
+  ul{ margin-left: 20px; margin-bottom: 20px; color: #ccc; }
+  li{ margin-bottom: 8px; }
+  .item-build{ background: var(--card); border: 1px solid var(--border); padding: 15px; border-radius: 8px; margin-bottom: 12px; font-size: 0.95rem; }
+  .item-build strong{ color: var(--red-glow); }
+  .warning { background: rgba(198, 40, 40, 0.1); border-left: 4px solid var(--red-light); padding: 15px; margin-bottom: 20px; border-radius: 0 8px 8px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">DOTA<span>GUIDES</span></a>
+  <a href="index.html" class="back-btn">← На главную</a>
+</header>
+
 <div class="content">
   <h1>Гайд на Juggernaut</h1>
-  <div class="meta">Роль: Carry | Сложность: Низкая</div>
+  <div class="meta">Роль: Carry (Позиция 1) | Актуальный патч</div>
 
-  <!-- ВОТ СЮДА ВСТАВЛЯЙТЕ ТЕКСТ -->
-  <h2>Введение</h2>
-  <p>пособности
-У героя четыре способности, включая врождённую. 
+  <h2>Способности</h2>
+  <ul>
+    <li><strong>Blade Fury (Q)</strong> — ключевая способность. Герой вращается, нанося магический урон вокруг себя и получая иммунитет к заклинаниям и 80% сопротивление магии. После окончания действия накладывает на владельца сильное развеивание.</li>
+    <li><strong>Healing Ward (W)</strong> — призывает тотем, который лечит всех союзников поблизости. Тотем передвигается со скоростью 325, а объём лечения зависит от максимального здоровья союзника.</li>
+    <li><strong>Blade Dance (E)</strong> — пассивная способность, дающая шанс нанести критический урон при атаке.</li>
+    <li><strong>Omnislash (R)</strong> — ультимативная способность. Герой прыгает к указанному врагу, начинает быстро атаковать его и ближайших противников, становясь неуязвимым.</li>
+    <li><strong>Swiftslash</strong> — улучшение от Aghanim’s Scepter. Короткая версия Omnislash с меньшим уроном, но более быстрой перезарядкой.</li>
+    <li><strong>Врождённая способность — Bladeform.</strong> Накапливает эффекты, увеличивающие базовую ловкость и скорость передвижения, если герой не получает урон.</li>
+  </ul>
 
+  <h2>Скиллбилд и Таланты</h2>
+  <p>Приоритет прокачки обычно такой: <strong>Q → W → E → R</strong>.</p>
+  <ul>
+    <li><strong>Уровень 10:</strong> +4% к урону от Duelist (врождённая способность) — основной выбор.</li>
+    <li><strong>Уровень 15:</strong> +1% к максимальному здоровью в секунду у Healing Ward — усиление тотема.</li>
+    <li><strong>Уровень 20:</strong> +150 к урону в секунду от Blade Fury.</li>
+    <li><strong>Уровень 25:</strong> +1 секунда действия Omnislash.</li>
+  </ul>
 
-Blade Fury (Q) — ключевая способность. Герой вращается, нанося магический урон вокруг себя и получая иммунитет к заклинаниям и 80% сопротивление магии. После окончания действия накладывает на владельца сильное развеивание. 
+  <h2>Сборка предметов</h2>
+  <div class="item-build"><strong>Стартовые предметы:</strong> Tango, Iron Branch, Quelling Blade, Magic Wand. Quelling Blade помогает стабильно добивать крипов.</div>
+  
+  <h3>Основные предметы:</h3>
+  <div class="item-build"><strong>Phase Boots</strong> — для мобильности.</div>
+  <div class="item-build"><strong>Battle Fury</strong> — ускоряет фарм, особенно в лесу, и усиливает урон в командных боях.</div>
+  <div class="item-build"><strong>Manta Style</strong> — позволяет снимать с себя отрицательные эффекты и эффективно сплит-пушить или фармить иллюзиями.</div>
+  <div class="item-build"><strong>Butterfly</strong> — значительно усиливает урон с руки и выживаемость за счёт уклонения.</div>
+  <div class="item-build"><strong>Black King Bar (BKB)</strong> — критически важен против героев с сильными магическими способностями, чтобы безопасно использовать Omnislash.</div>
 
+  <h3>Ситуативные предметы:</h3>
+  <ul>
+    <li><strong>Skull Basher</strong> — даёт шанс оглушить противника перед Omnislash.</li>
+    <li><strong>Nullifier</strong> — не даёт врагу использовать большинство защитных предметов и способностей.</li>
+    <li><strong>Abyssal Blade</strong> — ещё один предмет для контроля цели.</li>
+    <li><strong>Eye of Skadi</strong> — замедляет атаки врагов, удерживая их в пределах дальности атаки.</li>
+  </ul>
 
-Healing Ward (W) — призывает тотем, который лечит всех союзников поблизости. Тотем передвигается со скоростью 325, а объём лечения зависит от максимального здоровья союзника. 
+  <h2>Тактика по фазам игры</h2>
+  <h3>Ранняя игра (0–10 минут):</h3>
+  <ul>
+    <li>Ваша задача — стабильный фарм, получение 6 уровня и избегание смертей.</li>
+    <li>Используйте Quelling Blade для гарантированных ластхитов.</li>
+    <li>Blade Fury — ваш инструмент контроля и защиты от контроля.</li>
+  </ul>
 
-Blade Dance (E) — пассивная способность, дающая шанс нанести критический урон при атаке. 
+  <h3>Мидгейм (10–25 минут):</h3>
+  <ul>
+    <li>После получения Power Treads и Maelstrom переходите к агрессии.</li>
+    <li>Основная задача — убийства через комбинацию BKB → Omnislash на одиночную цель.</li>
+    <li>Healing Ward используйте в командных боях для массового лечения.</li>
+  </ul>
 
-Omnislash (R) — ультимативная способность. Герой прыгает к указанному врагу, начинает быстро атаковать его и ближайших противников, становясь неуязвимым. 
+  <h3>Лейтгейм (25+ минут):</h3>
+  <ul>
+    <li>С Butterfly, Manta Style и BKB вы становитесь одним из сильнейших героев в 1v1.</li>
+    <li>Omnislash используйте только против одиночной или изолированной цели, чтобы не потратить ультимейт впустую.</li>
+  </ul>
 
-Swiftslash — улучшение от Aghanim’s Scepter. Короткая версия Omnislash с меньшим уроном, но более быстрой перезарядкой. 
+  <h2>Типичные ошибки</h2>
+  <div class="warning">
+    <ul>
+      <li><strong>Omnislash на группу врагов:</strong> ультимейт случайным образом переключает цели, и в итоге никто не умирает, а ульт тратится.</li>
+      <li><strong>Blade Fury без цели:</strong> способность имеет кулдаун, и её стоит использовать либо для нанесения урона, либо для защиты от контроля, либо для инициации.</li>
+      <li><strong>Не переключать Power Treads:</strong> перед использованием Healing Ward или Omnislash переключайте на INT (мана), чтобы сэкономить ману.</li>
+      <li><strong>Отсутствие BKB перед Omnislash:</strong> без активированного Black King Bar ульт прервут.</li>
+    </ul>
+  </div>
 
-Врождённая способность — Bladeform. Накапливает эффекты, увеличивающие базовую ловкость и скорость передвижения, если герой не получает урон. 
+  <h2>Матчапы и контрпики</h2>
+  <h3>Сильные стороны:</h3>
+  <ul>
+    <li>Blade Fury позволяет избегать большинства дизейблов.</li>
+    <li>Healing Ward компенсирует урон без постоянных трат на расходники.</li>
+    <li>Omnislash даёт временную неуязвимость и огромный урон.</li>
+  </ul>
 
-Скиллбилд
-Приоритет прокачки обычно такой: Q → W → E → R. 
-
-Таланты:
-Уровень 10: +4% к урону от Duelist (врождённая способность) — основной выбор.
-Уровень 15: +1% к максимальному здоровью в секунду у Healing Ward — усиление тотема.
-Уровень 20: +150 к урону в секунду от Blade Fury.
-Уровень 25: +1 секунда действия Omnislash.
- 
-
-Сборка предметов
-Стартовые предметы: Tango, Iron Branch, Quelling Blade, Magic Wand. Quelling Blade помогает стабильно добивать крипов. 
-
-
-Основные предметы:
-Phase Boots — для мобильности. 
-
-Battle Fury — ускоряет фарм, особенно в лесу, и усиливает урон в командных боях. 
-
-
-Manta Style — позволяет снимать с себя отрицательные эффекты и эффективно сплит-пушить или фармить иллюзиями. 
-
-Butterfly — значительно усиливает урон с руки и выживаемость за счёт уклонения. 
-
-Black King Bar (BKB) — критически важен против героев с сильными магическими способностями, чтобы безопасно использовать Omnislash. 
-
-Ситуативные предметы:
-Skull Basher — даёт шанс оглушить противника перед Omnislash. 
-
-Nullifier — не даёт врагу использовать большинство защитных предметов и способностей. 
-
-Abyssal Blade — ещё один предмет для контроля цели. 
-
-Eye of Skadi — замедляет атаки врагов, удерживая их в пределах дальности атаки. 
-
-Тактика по фазам игры
-Ранняя игра (0–10 минут):
-Ваша задача — стабильный фарм, получение 6 уровня и избегание смертей.
-Используйте Quelling Blade для гарантированных ластхитов.
-Blade Fury — ваш инструмент контроля и защиты от контроля.
- 
-Мидгейм (10–25 минут):
-После получения Power Treads и Maelstrom переходите к агрессии.
-Основная задача — убийства через комбинацию BKB → Omnislash на одиночную цель.
-Healing Ward используйте в командных боях для массового лечения.
- 
-
-Лейтгейм (25+ минут):
-С Butterfly, Manta Style и BKB вы становитесь одним из сильнейших героев в 1v1.
-Omnislash используйте только против одиночной или изолированной цели, чтобы не потратить ультимейт впустую.
- 
-Типичные ошибки
-Omnislash на группу врагов: ультимейт случайным образом переключает цели, и в итоге никто не умирает, а ульт тратится.
-Blade Fury без цели: способность имеет кулдаун, и её стоит использовать либо для нанесения урона, либо для защиты от контроля, либо для инициации.
-Не переключать Power Treads: перед использованием Healing Ward или Omnislash переключайте на INT (мана), чтобы сэкономить ману.
-Отсутствие BKB перед Omnislash: без активированного Black King Bar ульт прервут.
- 
-
-Матчапы и контрпики
-Сильные стороны:
-Blade Fury позволяет избегать большинства дизейблов.
-Healing Ward компенсирует урон без постоянных трат на расходники.
-Omnislash даёт временную неуязвимость и огромный урон.
- 
-
-
-Сложные матчапы:
-Spirit Breaker: способности проходят сквозь Blade Fury, что позволяет постоянно давить героя.
-Ursa: Enrage снижает эффективность Omnislash.
-Abaddon: Borrowed Time полностью нейтрализует ультимейт.
-Earthshaker: один удачный Echo Slam может моментально уничтожить Juggernaut.</p>
-
+  <h3>Сложные матчапы:</h3>
+  <ul>
+    <li><strong>Spirit Breaker:</strong> способности проходят сквозь Blade Fury, что позволяет постоянно давить героя.</li>
+    <li><strong>Ursa:</strong> Enrage снижает эффективность Omnislash.</li>
+    <li><strong>Abaddon:</strong> Borrowed Time полностью нейтрализует ультимейт.</li>
+    <li><strong>Earthshaker:</strong> один удачный Echo Slam может моментально уничтожить Juggernaut.</li>
+  </ul>
 </div>
+
+</body>
+</html>
