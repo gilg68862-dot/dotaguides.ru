@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOTA GUIDES — Гайды по Dota 2</title>
+<style>
+  :root{
+    --bg: #0d0d0f;
+    --bg-2: #151518;
+    --card: #1b1b20;
+    --border: #2a2a32;
+    --red: #8b1a1a;
+    --red-light: #c62828;
+    --red-glow: #e53935;
+    --text: #e8e8ec;
+    --muted: #9a9aa5;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ---------- ШАПКА ---------- */
+  header{
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,13,15,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo{
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  .logo span{ color: var(--red-glow); }
+
+  nav ul{
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  nav a{
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color .25s;
+    position: relative;
+  }
+  nav a:hover{ color: var(--red-glow); }
+  nav a::after{
+    content:'';
+    position:absolute;
+    bottom:-6px; left:0;
+    width:0; height:2px;
+    background: var(--red-light);
+    transition: width .3s;
+  }
+  nav a:hover::after{ width:100%; }
+
+  .burger{
+    display:none;
+    background:none;
+    border:none;
+    color:var(--text);
+    font-size:1.6rem;
+    cursor:pointer;
+  }
+
+  /* ---------- ГЕРОЙ ---------- */
+  .hero{
+    position: relative;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+    background:
+      radial-gradient(circle at 50% 30%, rgba(139,26,26,0.25), transparent 55%),
+      radial-gradient(circle at 80% 80%, rgba(198,40,40,0.12), transparent 40%),
+      var(--bg);
+    overflow: hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: radial-gradient(circle at center, black, transparent 75%);
+  }
+
+  .hero h1{
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+    z-index:1;
+    line-height: 1.1;
+  }
+  .hero h1 span{
+    color: var(--red-glow);
+    text-shadow: 0 0 30px rgba(229,57,53,0.6);
+  }
+  .hero p{
+    margin-top: 22px;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--muted);
+    max-width: 620px;
+    position: relative;
+    z-index:1;
+  }
+  .btn{
+    display:inline-block;
+    margin-top: 36px;
+    padding: 14px 38px;
+    background: linear-gradient(135deg, var(--red), var(--red-light));
+    color:#fff;
+    text-decoration:none;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    border-radius:8px;
+    transition: transform .2s, box-shadow .3s;
+    position:relative;
+    z-index:1;
+    box-shadow: 0 6px 24px rgba(198,40,40,0.35);
+  }
+  .btn:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 12px 34px rgba(229,57,53,0.55);
+  }
+
+  /* ---------- СЕКЦИИ ---------- */
+  section{ padding: 80px 24px; max-width: 1200px; margin: 0 auto; }
+
+  .section-title{
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    position: relative;
+    display:inline-block;
+  }
+  .section-title::after{
+    content:'';
+    display:block;
+    width: 60px;
+    height: 4px;
+    margin-top: 12px;
+    background: linear-gradient(90deg, var(--red-glow), transparent);
+    border-radius:2px;
+  }
+  .section-sub{
+    color: var(--muted);
+    margin-bottom: 44px;
+    max-width: 600px;
+  }
+
+  /* ---------- СЕТКА ГАЙДОВ ---------- */
+  .grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .card{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before{
+    content:'';
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:3px;
+    background: linear-gradient(90deg, var(--red-light), transparent);
+    opacity:0;
+    transition: opacity .25s;
+  }
+  .card:hover{
+    transform: translateY(-6px);
+    border-color: var(--red-light);
+    box-shadow: 0 14px 40px rgba(0,0,0,0.5);
+  }
+  .card:hover::before{ opacity:1; }
+
+  .card .badge{
+    display:inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(198,40,40,0.15);
+    color: var(--red-glow);
+    border: 1px solid rgba(198,40,40,0.4);
+    margin-bottom: 16px;
+  }
+  .card h3{
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .card p{
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: 18px;
+  }
+  .card .link{
+    color: var(--red-glow);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: letter-spacing .25s;
+  }
+  .card .link:hover{ letter-spacing: 0.5px; }
+
+  /* ---------- О НАС ---------- */
+  #about{
+    background: var(--bg-2);
+    max-width: none;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  #about .inner{ max-width: 1200px; margin: 0 auto; }
+
+  .about-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-top: 12px;
+  }
+  .about-item{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    text-align: center;
+    transition: border-color .25s;
+  }
+  .about-item:hover{ border-color: var(--red-light); }
+  .about-item .icon{
+    font-size: 2.2rem;
+    margin-bottom: 14px;
+    display:block;
+  }
+  .about-item h4{
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+  }
+  .about-item p{
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  /* ---------- ПОДВАЛ ---------- */
+  footer{
+    background: var(--bg-2);
+    border-top: 1px solid var(--border);
+    padding: 40px 24px;
+    text-align: center;
+  }
+  footer .logo{ margin-bottom: 14px; font-size: 1.2rem; }
+  footer p{ color: var(--muted); font-size: 0.88rem; }
+  footer .socials{
+    margin-top: 16px;
+    display:flex;
+    justify-content:center;
+    gap: 20px;
+  }
+  footer .socials a{
+    color: var(--muted);
+    text-decoration:none;
+    font-size:0.9rem;
+    transition: color .25s;
+  }
+  footer .socials a:hover{ color: var(--red-glow); }
+
+  /* ---------- МОБИЛЬНОЕ МЕНЮ ---------- */
+  @media (max-width: 760px){
+    .burger{ display:block; }
+    nav{
+      position: fixed;
+      top: 62px;
+      right: 0;
+      width: 100%;
+      background: var(--bg-2);
+      border-bottom: 1px solid var(--border);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease;
+    }
+    nav.open{ max-height: 300px; }
+    nav ul{
+      flex-direction: column;
+      gap: 0;
+      padding: 12px 0;
+    }
+    nav li{ border-bottom: 1px solid var(--border); }
+    nav a{
+      display:block;
+      padding: 14px 24px;
+      font-size: 1rem;
+    }
+    nav a::after{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ШАПКА -->
+<header>
+  <div class="logo">DOTA<span>GUIDES</span></div>
+  <button class="burger" id="burger" aria-label="Меню">☰</button>
+  <nav id="nav">
+    <ul>
+      <li><a href="#guides">Гайды</a></li>
+      <li><a href="#about">О нас</a></li>
+      <li><a href="#help">Помощь</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ГЕРОЙ -->
+<section class="hero">
+  <h1>Стань <span>лучше</span> в Dota 2</h1>
+  <p>Актуальные гайды по героям, билдам, позициям и механикам. Всё, чтобы поднять MMR и играть уверенно.</p>
+  <a href="#guides" class="btn">Смотреть гайды</a>
+</section>
+
+<!-- ГАЙДЫ -->
+<section id="guides">
+  <h2 class="section-title">Популярные гайды</h2>
+  <p class="section-sub">Свежие разборы от опытных игроков — от базовых механик до продвинутых стратегий.</p>
+
+  <div class="grid">
+    <div class="card">
+      <span class="badge">Carry</span>
+      <h3>Гайд на Juggernaut</h3>
+      <p>Билды, тайминги, Blade Fury в критических ситуациях и как доминировать на линии.</p>
+      <a href="#" class="link">Читать гайд →</a>
+    </div>
+    <div class="card">
+      <span class="badge">Mid</span>
+      <h3>Гайд на Invoker</h3>
+      <p>Комбинации сфер, порядок прокачки, ротации и контроль рун для уверенного мида.</p>
+      <a href="#" class="link">Читать гайд →</a>
+    </div>
+    <div class="card">
+      <span class="badge">Support</span>
+      <h3>Гайд на Crystal Maiden</h3>
+      <p>Вардинг, позиционирование, мана-менеджмент и как оставаться полезным всю игру.</p>
+      <a href="#" class="link">Читать гайд →</a>
+    </div>
+    <div class="card">
+      <span class="badge">Offlane</span>
+      <h3>Гайд на Mars</h3>
+      <p>Арена, инициация, работа с командой и правильные предметы для давления на линии.</p>
+      <a href="#" class="link">Читать гайд →</a>
+    </div>
+    <div class="card">
+      <span class="badge">Механики</span>
+      <h3>Основы ластхита</h3>
+      <p>Тайминги атаки, агро-механики крипов и тренировки для стабильного фарма.</p>
+      <a href="#" class="link">Читать гайд →</a>
+    </div>
+    <div class="card">
+      <span class="badge">Стратегия</span>
+      <h3>Драфт и пик героев</h3>
+      <p>Как собирать состав, контрпики и понимание ролей для победы ещё до начала игры.</p>
+      <a href="#" class="link">Читать гайд →</a>
+    </div>
+  </div>
+</section>
+
+<!-- О НАС -->
+<section id="about">
+  <div class="inner">
+    <h2 class="section-title">О нас</h2>
+    <p class="section-sub">Мы — сообщество игроков в Dota 2, которые делятся опытом и помогают расти другим.</p>
+
+    <div class="about-grid">
+      <div class="about-item">
+        <span class="icon">🎯</span>
+        <h4>Актуальность</h4>
+        <p>Гайды обновляются под каждый патч и текущую мету.</p>
+      </div>
+      <div class="about-item">
+        <span class="icon">🧠</span>
+        <h4>Опыт</h4>
+        <p>Материалы от игроков с высоким MMR и турнирным опытом.</p>
+      </div>
+      <div class="about-item">
+        <span class="icon">🤝</span>
+        <h4>Сообщество</h4>
+        <p>Помогаем новичкам и делимся разборами игр.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПОМОЩЬ -->
+<section id="help">
+  <h2 class="section-title">Помощь</h2>
+  <p class="section-sub">Не нашли нужный гайд или есть вопрос по игре? Мы всегда на связи.</p>
+  <p style="color:var(--muted); max-width:700px;">
+    Напишите нам — поможем разобраться с механиками, подберём героя под ваш стиль игры
+    или подскажем, как эффективнее тренироваться. Отвечаем в течение дня.
+  </p>
+  <a href="#contacts" class="btn" style="margin-top:28px;">Написать нам</a>
+</section>
+
+<!-- ПОДВАЛ -->
+<footer id="contacts">
+  <div class="logo">DOTA<span style="color:var(--red-glow)">GUIDES</span></div>
+  <p>© 2025 DotaGuides. Фанатский проект. Dota 2 — торговая марка Valve Corporation.</p>
+  <div class="socials">
+    <a href="#">Telegram</a>
+    <a href="#">Discord</a>
+    <a href="#">YouTube</a>
+    <a href="#">Email</a>
+  </div>
+</footer>
+
+<script>
+  // Мобильное меню
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  burger.addEventListener('click', () => nav.classList.toggle('open'));
+
+  // Закрываем меню при клике по ссылке
+  nav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => nav.classList.remove('open'));
+  });
+</script>
+
+</body>
+</html>
